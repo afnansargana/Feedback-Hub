@@ -1,0 +1,42 @@
+CREATE DATABASE IF NOT EXISTS feedbackhub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE feedbackhub_db;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  token_version INT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS feedback (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  reference_id VARCHAR(20) NOT NULL UNIQUE,
+  name VARCHAR(100) NULL,
+  phone VARCHAR(20) NULL,
+  email VARCHAR(190) NULL,
+  category VARCHAR(50) NOT NULL,
+  rating TINYINT UNSIGNED NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  subject VARCHAR(150) NOT NULL,
+  message TEXT NOT NULL,
+  is_anonymous BOOLEAN NOT NULL DEFAULT FALSE,
+  status ENUM('Pending','In Progress','Resolved') NOT NULL DEFAULT 'Pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_category (category),
+  INDEX idx_rating (rating),
+  INDEX idx_status (status),
+  INDEX idx_created (created_at),
+  INDEX idx_email (email),
+  INDEX idx_name (name)
+);
+
+CREATE TABLE IF NOT EXISTS admin_notes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  feedback_id INT UNSIGNED NOT NULL,
+  admin_id INT UNSIGNED NOT NULL,
+  note TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (feedback_id) REFERENCES feedback(id) ON DELETE CASCADE,
+  FOREIGN KEY (admin_id) REFERENCES admins(id)
+);

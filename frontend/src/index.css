@@ -1,0 +1,7 @@
+@import "tailwindcss";
+body { font-family: Sora, system-ui, sans-serif; background: #f6f5fb; color: #221640; }
+.input { width: 100%; border: 1px solid #d9d5ea; background: white; border-radius: .7rem; padding: .65rem .85rem; }
+.input:focus { outline: 2px solid #5b45d6; }
+.btn { background: #5b45d6; color: white; border-radius: .7rem; padding: .7rem 1.3rem; font-weight: 600; transition: .2s; cursor: pointer; display: inline-block; }
+.btn:hover { background: #4330b5; } .btn:disabled { opacity: .5; }
+.card { background: white; border: 1px solid #e6e3f2; border-radius: 1.1rem; padding: 1.4rem; }
